@@ -1,0 +1,65 @@
+.page-button {
+    &__container {}
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: #00C2F5;
+        color: #FAFAFA;
+        border-radius: 8px;
+        border: none;
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease-in-out;
+
+        &:active {
+            scale: 0.98;
+        }
+
+        &:disabled {
+            opacity: 70%;
+            cursor: not-allowed;
+        }
+
+        &--primary {
+            background: #00C2F5;
+            color: #1C1C1C;
+
+            &:hover:not(:disabled) {
+                background: #00C2F5;
+            }
+        }
+
+        &--secondary {
+            background: #DBDBDB;
+            color: #1C1C1C;
+            border-color: #DBDBDB;
+
+            &:hover:not(:disabled) {
+                background: #DBDBDB;
+            }
+        }
+
+        &--tertiary {
+            background: transparent;
+            color: #1C1C1C;
+
+            &:hover:not(:disabled) {
+                background: #FAFAFA;
+            }
+        }
+
+        &--danger {
+            background: #d93025;
+            color: #FFFFFF;
+
+            &:hover:not(:disabled) {
+                background: #a52714;
+            }
+        }
+    }
+}

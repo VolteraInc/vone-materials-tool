@@ -1,6 +1,135 @@
 .display-materials {
   display: flex;
+  flex-direction: column;
+  gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+
+  ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .ink-selection-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background: #F0F0F0;
+    border-radius: 1.5rem;
+  }
+
+  .ink-button-wrapper {
+    position: relative;
+  }
+
+  .ink-header {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1C1C1C;
+  }
+
+  .list-inks {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+
+    .ink-selection-list {
+      margin: 0 !important;
+    }
+  }
 }
-@import "../Actions/Buttons/ActionButtons";
+
+.select-material-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.standard-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 32px;
+
+  background: #FAFAFA;
+  color: #1C1C1C;
+
+  border-radius: 8px;
+  border: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background: #00C2F5;
+    transform: translateY(-2px);
+    color: #FAFAFA;
+  }
+
+  &:active {
+    background: #00C2F5;
+    scale: 0.98;
+  }
+}
+
+.selected-ink-check {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  border: 4px solid #6FCF2A;
+  border-radius: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6FCF2A;
+  background: transparent;
+  font-size: 32px;
+  font-weight: 1000;
+  pointer-events: none;
+}
+
+.button-tag::before {
+  content: "[";
+  margin-right: 0.35em;
+  opacity: 0.6;
+}
+
+.button-tag::after {
+  content: "]";
+  margin-left: 0.35em;
+  opacity: 0.6;
+}
+
+.button-tag {
+  font-weight: 600;
+  color: #00C2F5;
+  padding: 0 8px;
+  transition: all 0.3s ease-in-out;
+}
+
+.standard-button:hover .button-tag {
+  color: #1C1C1C;
+}

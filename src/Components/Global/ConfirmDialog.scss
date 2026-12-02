@@ -1,0 +1,38 @@
+// ConfirmDialog.scss
+.confirm-dialog {
+    width: min(420px, 92vw);
+    padding: 16px;
+    border-radius: 1.5rem;
+    background: #FFFFFF;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+
+    &__backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    &__title {
+        margin: 0 4px 8px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    &__message {
+        margin: 0 4px 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #52514e;
+    }
+
+    &__actions {
+        border-top: 2px solid #DBDBDB;
+        padding-top: 16px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+}

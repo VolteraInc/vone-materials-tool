@@ -1,0 +1,105 @@
+.site-header {
+    position: relative; // z-index needs a positioned element
+    z-index: 50;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    min-height: 50px;
+    height: 50px;
+    background-color: #FFFFFF;
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        padding: 0 1rem;
+        height: 100%;
+    }
+
+    .menu-button {
+        display: grid;
+        place-items: center;
+        padding: 0.25rem;
+        border: 0;
+        color: #1C1C1C;
+        background: transparent;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            color: #00C2F5;
+        }
+    }
+}
+
+.profile {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto; // pushes it to the right edge of .header-content
+
+    &__button {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        border: 2px solid #DBDBDB;
+    }
+
+    &__avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    &__menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 200px;
+        padding: 8px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        z-index: 1001 !important;
+    }
+
+    &__email {
+        margin: 0 0 8px;
+        padding: 4px 8px;
+        font-size: 12px;
+        color: #666;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 8px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background: #f3f3f3;
+        }
+    }
+
+    p {
+        margin: 0;
+    }
+}

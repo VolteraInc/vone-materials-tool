@@ -1,91 +1,155 @@
-import { useForm } from "react-hook-form";
-import download from "../../Actions/download";
-import { useState, useEffect } from "react";
-import "./Inkform.scss";
+import { useState, type FormEvent } from "react";
+import { getFunctions, httpsCallable } from "firebase/functions";
 import { InkSettingsControl } from "@volterainc/ui-ink";
 import { Ink, alterInk } from "@volterainc/utils-ink";
-import defaultValue from "../defaultValue";
+import download from "../../Actions/download";
 import { createInkDefinition } from "../hydration";
-import TextInput from "./TextInput";
-import ActionButton from "../../Actions/Buttons/ActionButtons";
+import { CheckCircleIcon, WarningCircleIcon, ArrowSquareOutIcon, XIcon } from "@phosphor-icons/react";
+import FormField from "./FormField";
+import "./Inkform.scss";
 
-export interface inkProps {
+export interface InkProps {
   ink: Ink;
+  onBusyChange?: (busy: boolean) => void;
 }
 
-const Form: React.FC<inkProps> = (props) => {
-  const { reset, handleSubmit, register } = useForm({});
-  const [newInk, setNewInk] = useState(new Ink(defaultValue));
+const isUnknownDate = (useBy?: string) =>
+  (useBy ?? "").trim().toLowerCase() === "unknown";
 
-  useEffect(() => {
-    reset(props.ink);
-    setNewInk(props.ink);
-  }, []);
+const Form: React.FC<InkProps> = ({ ink, onBusyChange }) => {
+  const [newInk, setNewInk] = useState<Ink>(ink);
+  const [status, setStatus] = useState<{ kind: "error" | "success"; text: string; url?: string } | null>(null);
+  const expirationUnknown = isUnknownDate(newInk.useBy);
 
-  const onSubmit = handleSubmit(() => {
-    const formattedInk = createInkDefinition(newInk);
-    const data = JSON.stringify(formattedInk);
-    download(data, newInk.name + ".json", "text/plain");
-  });
+  // Functional update so rapid edits never act on a stale ink.
+  const updateInk = (path: string, value: number | string) =>
+    setNewInk((prev) => alterInk(prev, path, value as number));
 
-  const handleOnChange = (ink: Ink, path: string, value: number | string) => {
-    setNewInk(alterInk(ink, path, value));
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+    const definition = createInkDefinition(newInk);
+
+    if (action === "pr") {
+      setStatus(null);
+      onBusyChange?.(true);
+      try {
+        const create = httpsCallable<{ json: object }, { url: string }>(getFunctions(), "createPullRequest");
+        const { data } = await create({ json: definition });
+        setStatus({ kind: "success", text: "Pull request created.", url: data.url });
+      } catch (err: any) {
+        setStatus({ kind: "error", text: err?.message ?? "Failed to create pull request." });
+      } finally {
+        onBusyChange?.(false);
+      }
+      return;
+    }
+
+    download(JSON.stringify(definition), `${newInk.name}.json`, "text/plain");
   };
 
   return (
-    <><h1>Ink Form</h1><div className="ink-form">
-      <form onSubmit={onSubmit}>
-        <div>
-          <h2>Details</h2>
+    <>
+      <form id="ink-form" className="ink-form__form" onSubmit={handleSubmit}>
+        <div className="ink-form__vertical-container">
+          {status && (
+            <div
+              className={`ink-form__status ink-form__status--${status.kind}`}
+              role={status.kind === "error" ? "alert" : "status"}
+            >
+              {status.kind === "success"
+                ? <CheckCircleIcon size={20} weight="fill" />
+                : <WarningCircleIcon size={20} weight="fill" />}
 
-          <TextInput
-            label="Ink Type"
-            name="type"
-            type="text"
-            ref={register({ required: true })}
-            disabled={true}
-            value={newInk.type} />
+              <div className="ink-form__status-body">
+                <p className="ink-form__status-text">{status.text}</p>
+                {status.url && (
+                  <a className="ink-form__status-link" href={status.url} target="_blank" rel="noreferrer">
+                    View on GitHub <ArrowSquareOutIcon size={14} weight="bold" />
+                  </a>
+                )}
+              </div>
 
-          <TextInput
-            label="Name"
-            name="name"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(newInk, "name", e.target.value)}
-            value={newInk.name} />
+              <button
+                type="button"
+                className="ink-form__status-close"
+                aria-label="Dismiss"
+                onClick={() => setStatus(null)}
+              >
+                <XIcon size={14} weight="bold" />
+              </button>
+            </div>
+          )}
+          <FormField label="Name" htmlFor="name">
+            <input
+              id="name"
+              name="name"
+              type="text"
+              className="form-input"
+              required
+              value={newInk.name}
+              onChange={(e) => updateInk("name", e.target.value)}
+            />
+          </FormField>
 
-          <TextInput
-            label="Description"
-            name="description"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(newInk, "description", e.target.value)}
-            value={newInk.description} />
+          <FormField label="Material Type" htmlFor="type">
+            <input
+              id="type"
+              name="type"
+              type="text"
+              className="form-input"
+              value={newInk.type}
+              disabled
+            />
+          </FormField>
 
-          <TextInput
-            label="Expiration Date:"
-            name="useBy"
-            type="date"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(newInk, "useBy", e.target.value)}
-            value={newInk.useBy} />
+          <FormField label="Expiration Date" htmlFor="useBy">
+            <input
+              id="useBy"
+              name="useBy"
+              type="date"
+              className="form-input"
+              required={!expirationUnknown}
+              value={expirationUnknown ? "" : newInk.useBy}
+              onChange={(e) => updateInk("useBy", e.target.value)}
+            />
+          </FormField>
+          {expirationUnknown && (
+            <p className="input-notice" role="status">
+              No expiration date is available.
+            </p>
+          )}
+
+          <FormField label="Description" htmlFor="description">
+            <textarea
+              id="description"
+              name="description"
+              className="form-input"
+              rows={5}
+              required
+              value={newInk.description}
+              onChange={(e) => updateInk("description", e.target.value)}
+            />
+          </FormField>
         </div>
+
         <div className="ink-settings">
-          <h3>Settings</h3>
           <InkSettingsControl
             ink={newInk}
             disabled={false}
-            onChange={handleOnChange} />
+            onChange={(_ink, path, value) => updateInk(path, value)}
+          />
         </div>
-        <div className="ActionButtons">
-          <ActionButton
-            name="Download JSON"
-            hidden={false}
-            onClick={onSubmit} />
+        {/*
+        <div className="right-button-container">
+          <button type="submit" className="standard-button">
+            Download JSON
+          </button>
         </div>
+        */}
       </form>
-    </div></>
-      
+    </>
   );
 };
+
 export default Form;

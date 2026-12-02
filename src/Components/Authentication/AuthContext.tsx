@@ -1,58 +1,48 @@
-import { useEffect, useState, useContext } from "react";
-import app from "./Firebase";
-import * as React from "react";
-import { auth, authGoogle, db } from "./Firebase";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
+import { auth, authGoogle } from "./Firebase";
 
-const AuthContext = React.createContext({});
+const ALLOWED_DOMAIN = "voltera.io";
+
+type AuthContextValue = {
+  currentUser: User | null;
+  googlelogin: () => Promise<void>;
+  logout: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
 export function useAuth() {
-  return useContext(AuthContext);
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
+  return ctx;
 }
 
-function AuthProvider({ children }: any) {
-  const [currentUser, setCurrentUser] = useState();
+export default function AuthProvider({ children }: { children: ReactNode }) {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [pending, setPending] = useState(true);
 
-  function signup(email: string, password: string) {
-    return auth.createUserWithEmailAndPassword(email, password).then((cred) => {
-      createUser(cred);
-    });
-  }
-  function createUser(cred: any) {
-    const docRef = db.collection("users").doc(auth.currentUser?.uid);
-    docRef.set({ cred });
-  }
-  function login(email: string, password: any) {
-    return auth.signInWithEmailAndPassword(email, password);
-  }
-
-  function logout() {
-    return auth.signOut();
-  }
-  function googlelogin() {
-    return auth.signInWithPopup(authGoogle);
-  }
   useEffect(() => {
-    app.auth().onAuthStateChanged((user: any) => {
+    return onAuthStateChanged(auth, (user) => {
+      if (user && !user.email?.endsWith(`@${ALLOWED_DOMAIN}`)) {
+        signOut(auth);
+        return; // stays pending until the signed-out event fires
+      }
       setCurrentUser(user);
       setPending(false);
     });
   }, []);
-  const value = {
-    currentUser,
-    signup,
-    login,
-    googlelogin,
-    logout,
+
+  const googlelogin = async () => {
+    await signInWithPopup(auth, authGoogle);
   };
+  const logout = () => signOut(auth);
+
+  if (pending) return <div>Loading...</div>;
 
   return (
-    <div>
-      {pending ? (
-        <div>Loading...</div>
-      ) : (
-        <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-      )}
-    </div>
+    <AuthContext.Provider value={{ currentUser, googlelogin, logout }}>
+      {children}
+    </AuthContext.Provider>
   );
 }
-export default AuthProvider;

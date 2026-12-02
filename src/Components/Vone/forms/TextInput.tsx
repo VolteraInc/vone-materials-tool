@@ -1,27 +1,42 @@
+import React from "react";
+
 interface TextProps {
   label: string;
   name: string;
   type: string;
   onChange?: (e: any) => void;
   disabled?: boolean;
-  ref: React.Ref<any>;
+  multiline?: boolean;
   value: any;
 }
 
-export default function TextInput(props: TextProps) {
-  const { name, type, onChange, disabled, ref, label, value } = props;
+const TextInput = React.forwardRef<any, TextProps>((props, ref) => {
+  const { name, type, onChange, disabled, label, multiline, value } = props;
 
   return (
-    <div>
+    <div className="flex w-full">
       <label htmlFor={name}>{label}</label>
-      <input
-        name={name}
-        type={type}
-        ref={ref}
-        onChange={onChange}
-        disabled={disabled}
-        value={value}
-      />
+      {multiline ? (
+        <textarea
+          name={name}
+          ref={ref}
+          rows={4}
+          onChange={onChange}
+          disabled={disabled}
+          value={value}
+        />
+      ) : (
+        <input
+          name={name}
+          type={type}
+          ref={ref}
+          onChange={onChange}
+          disabled={disabled}
+          value={value}
+        />
+      )}
     </div>
   );
-}
+});
+
+export default TextInput;

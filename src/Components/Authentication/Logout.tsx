@@ -1,7 +1,9 @@
 import React from "react";
 import { useHistory } from "react-router-dom";
 import { useAuth } from "./AuthContext";
-import ExitToAppIcon from "@material-ui/icons/ExitToApp";
+// import ExitToAppIcon from "@material-ui/icons/ExitToApp";
+import { SignOutIcon } from "@phosphor-icons/react";
+
 type styling = {
   icon: string;
   title: string;
@@ -28,8 +30,8 @@ const Logout: React.FC<styling> = (props) => {
         handleLogout();
       }}
     >
-      <div id={props.icon}>{<ExitToAppIcon />}</div>
-      <div id={props.title}>Logout</div>
+      <div className={props.icon}>{<SignOutIcon size={20} color="#FF0000" weight="duotone" />}</div>
+      <div className={props.title}>LOGOUT</div>
     </li>
   );
 };
