@@ -7,7 +7,10 @@
 
 # testing
 /coverage
-/functions
+
+# firebase functions
+/functions/node_modules
+/functions/lib
 
 # production
 /build
