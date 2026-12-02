@@ -25,7 +25,9 @@ export function isExpired(value: string, now = new Date()): boolean {
 }
 
 export function formatCalendarDate(value: string): string {
-    return parseCalendarDate(value).toLocaleDateString(undefined, {
+    const date = parseCalendarDate(value);
+    if (Number.isNaN(date.getTime())) return "Unknown";
+    return date.toLocaleDateString(undefined, {
         year: "numeric",
         month: "short",
         day: "numeric",

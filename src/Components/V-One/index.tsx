@@ -159,7 +159,7 @@ export default function InkDatabase() {
     }
 
     function requestClose() {
-        if (confirmOpen) return;
+        if (busy || confirmOpen) return;
         if (isNew) setConfirmOpen(true);
         else closePanel();
     }

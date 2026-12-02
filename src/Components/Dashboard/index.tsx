@@ -9,6 +9,7 @@ import {
 import { FetchMaterials_Vone } from "../Actions/Database/VoneMaterials";
 import PageHeader from "../Global/PageHeader";
 import "./index.scss";
+import { parseCalendarDate } from "../../utils/calendarDate";
 
 type Row = { name: string; type?: string; material?: string; useBy?: string };
 
@@ -16,7 +17,7 @@ const DAY = 86_400_000;
 const SOON_DAYS = 90;
 
 const parseDate = (iso?: string) => {
-    const t = Date.parse(iso ?? "");
+    const t = parseCalendarDate(iso ?? "").getTime();
     return Number.isNaN(t) ? null : t; // "unknown" -> null
 };
 

@@ -3,9 +3,9 @@ import { standardOrder, Ink } from "@volterainc/utils-ink";
 import { Spinner } from "@volterainc/ui-core";
 import { SelectInkButton } from "@volterainc/ui-ink";
 const API = {
-  ink: " https://api.github.com/repos/VolteraInc/ink-database/contents/inks",
+  ink: "https://api.github.com/repos/VolteraInc/ink-database/contents/inks",
   paste:
-    " https://api.github.com/repos/VolteraInc/ink-database/contents/pastes",
+    "https://api.github.com/repos/VolteraInc/ink-database/contents/pastes",
 };
 
 //number of ink per type to display
@@ -14,15 +14,14 @@ const displayLength = 4;
 const getInkKey = (type: string, ink: any, index: number) =>
   `${type}-${ink.id || ink.name || index}`;
 
+// Errors are deliberately not caught here: a failed material must reject so the
+// caller surfaces a load error instead of publishing an undefined entry.
 async function fetchInk(inkAddress: string) {
-  try {
-    let response = await fetch(inkAddress);
-    const dbObj = await response.json();
-
-    return dbObj;
-  } catch {
-    console.error();
+  const response = await fetch(inkAddress);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch material (${response.status}): ${inkAddress}`);
   }
+  return response.json();
 }
 export function FetchMaterials_Vone() {
   const [data, setData] = useState<any[]>([]);
