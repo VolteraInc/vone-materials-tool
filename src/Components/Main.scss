@@ -1,3 +1,4 @@
+/**
 @font-face {
   font-family: "Voltera";
   src: url("../Fonts/Voltera-Regular.otf") format("opentype");
@@ -7,11 +8,158 @@
   font-family: "Lato";
   src: url("../Fonts/Lato-Bold.ttf");
 }
+  **/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@font-face {
+  font-family: "Voltera";
+  src: url("../Fonts/Voltera-Regular.otf") format("opentype");
+}
+
+.inter-regular {
+  font-family: "Inter", sans-serif;
+  font-weight: 400 !important;
+  font-style: normal;
+}
+
+.font-voltera {
+  font-family: 'Voltera', sans-serif;
+}
+
+.lato-regular {
+  font-family: "Lato", sans-serif;
+  font-weight: 400 !important;
+  font-style: normal;
+}
+
+.lato-bold {
+  font-family: "Lato", sans-serif;
+  font-weight: 700 !important;
+  font-style: normal;
+}
+
+.lato-black {
+  font-family: "Lato", sans-serif;
+  font-weight: 900 !important;
+  font-style: normal;
+}
+
+.poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.poppins-extralight {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.poppins-light {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-medium {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.poppins-semibold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-extrabold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.poppins-black {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.poppins-thin-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.poppins-extralight-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.poppins-light-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.poppins-regular-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.poppins-medium-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.poppins-semibold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.poppins-bold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.poppins-extrabold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.poppins-black-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
 
 #root {
   height: 100dvh;
   width: 100dvw;
-  background-color: #222222;
+  background-color: #FFFFFF;
+  font-family: "Poppins", sans-serif;
 }
 
 .main {
@@ -26,24 +174,18 @@
   display: flex;
   position: relative;
   flex-direction: column;
-  margin-left: 240px;
-  margin-top: 50px;
+  margin-left: 208px;
+  margin-right: 16px;
   height: 100dvh;
   flex-grow: 1;
-  font-family: "Lato", sans-serif;
   padding: 1rem;
-  color: #FAFAFA;
-  border-top-left-radius: 1rem;
-  background-color: #1C1C1C !important;
-  background-image: url(~@volterainc/app-resources/images/grid.png);
+  color: #1C1C1C;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  background-color: #F0F0F0 !important;
   background-size: auto;
 
-  border-top: 4px solid #FAFAFA;
-  border-left: 4px solid #FAFAFA;
-
   overflow-y: auto;
-
-  box-shadow: #FAFAFA50 0px 12px 12px -12px inset, #DBDBDB50 0px 18px 18px -18px inset;
 
   transition: all 0.3s ease-in-out;
 
@@ -60,37 +202,31 @@
     align-items: flex-start;
 
     h1 {
-      font-weight: 100;
       margin: 0;
-      font-family: "Voltera", sans-serif;
       padding: 8px 16px;
-
-      &::before {
-        content: "| ";
-        font-size: 48px;
-        color: #00C2F5;
-      }
+      font-family: "Poppins", sans-serif;
+      font-size: 24px;
     }
   }
 }
 
 .main-container.sidebar-hidden {
-  margin-left: 0;
-  border-top-left-radius: 0;
-  border-left: 1px solid transparent;
+  margin-left: 16px;
 }
 
 .jumbo-button {
   border: none !important;
-  border-radius: 8px;
-  background-color: #2B2B2B !important;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
-  transition: all 0.2s ease-in-out;
+  border-radius: 1.5rem !important;
+  background-color: #FFFFFF !important;
+  color: #1C1C1C !important;
+  transition: all 0.2s ease-in-out !important;
   font-family: "Voltera", sans-serif !important;
 }
 
 .jumbo-button:hover {
-  background-color: #FAFAFA !important;
+  background-color: #DBDBDB !important;
+  box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px -2px !important;
+  transform: translateY(-2px) !important;
 }
 
 .hero-button-container {

@@ -16,12 +16,9 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-  
-    padding: 16px;
-  
-    background: #2B2B2B;
-    box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
-    border-radius: 8px;
+
+    background: #F0F0F0;
+    border-radius: 1.5rem;
   }
 
   .ink-button-wrapper {
@@ -33,16 +30,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-  
-    color: #FAFAFA;
-
-    border-bottom: 2px solid #00C2F5;
+    color: #1C1C1C;
   }
 
   .list-inks {
     display: flex;
     flex-direction: row;
-    gap: 2rem;
+    gap: 1rem;
 
     .ink-selection-list {
       margin: 0 !important;
@@ -78,7 +72,7 @@
   border-radius: 8px;
   border: none;
 
-  font-family: "Lato", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 16px;
 
   cursor: pointer;
@@ -115,4 +109,27 @@
   font-size: 32px;
   font-weight: 1000;
   pointer-events: none;
+}
+
+.button-tag::before {
+  content: "[";
+  margin-right: 0.35em;
+  opacity: 0.6;
+}
+
+.button-tag::after {
+  content: "]";
+  margin-left: 0.35em;
+  opacity: 0.6;
+}
+
+.button-tag {
+  font-weight: 600;
+  color: #00C2F5;
+  padding: 0 8px;
+  transition: all 0.3s ease-in-out;
+}
+
+.standard-button:hover .button-tag {
+  color: #1C1C1C;
 }

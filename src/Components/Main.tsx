@@ -18,9 +18,10 @@ interface MainProps {
   notFound?: boolean;
   sidebarOpen: boolean;
   onSidebarToggle: () => void;
+  children?: React.ReactNode;
 }
 
-const Main: React.FC<MainProps> = ({ notFound = false, sidebarOpen, onSidebarToggle }) => {
+const Main: React.FC<MainProps> = ({ notFound = false, sidebarOpen, onSidebarToggle, children }) => {
   const [homeVersion, setHomeVersion] = useState(0);
 
   return (
@@ -28,7 +29,7 @@ const Main: React.FC<MainProps> = ({ notFound = false, sidebarOpen, onSidebarTog
       <Sidebar open={sidebarOpen} onHomeClick={() => setHomeVersion((version) => version + 1)} />
       <Header onMenuClick={onSidebarToggle} />
       <div className={`main-container${sidebarOpen ? "" : " sidebar-hidden"}`}>
-        {notFound ? <NotFound /> : <Home key={homeVersion} />}
+        {notFound ? <NotFound /> : children ?? <Home key={homeVersion} />}
       </div>
     </div>
   );

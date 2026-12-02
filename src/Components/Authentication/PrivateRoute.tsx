@@ -1,26 +1,23 @@
-import React from "react";
-import { Route /*, Redirect */ } from "react-router-dom";
-// import { useAuth } from "./AuthContext";
+import { Route, Redirect, type RouteProps, type RouteComponentProps } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
-const PrivateRoute: React.ComponentType<any> = ({
-  render: renderComponent,
-  ...rest
-}) => {
-  // const { currentUser }: any = useAuth();
+type PrivateRouteProps = Omit<RouteProps, "component" | "render"> & {
+  render: (props: RouteComponentProps) => React.ReactNode;
+};
+
+export default function PrivateRoute({ render, ...rest }: PrivateRouteProps) {
+  const { currentUser } = useAuth();
+
   return (
     <Route
       {...rest}
-      render={(props) => {
-        /**
-        return currentUser ? (
-          <Component {...props} />
+      render={(props) =>
+        currentUser ? (
+          render(props)
         ) : (
-          <Redirect to="/login" />
-        );
-         */
-        return renderComponent(props);
-      }}
-    ></Route>
+          <Redirect to={{ pathname: "/login", state: { from: props.location } }} />
+        )
+      }
+    />
   );
-};
-export default PrivateRoute;
+}

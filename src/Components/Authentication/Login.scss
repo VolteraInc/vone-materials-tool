@@ -1,0 +1,82 @@
+$bg: #FFFFFF;
+$card-bg: #F0F0F0;
+$text: #1f2430;
+$muted: #667085;
+$border: #dadce0;
+$accent: #1a73e8;
+$error: #d93025;
+$radius: 1.5rem;
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $bg;
+
+    &__card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        max-width: 380px;
+        padding: 2.5rem 2rem;
+        background: $card-bg;
+        border-radius: $radius;
+        text-align: center;
+    }
+
+    &__title {
+        margin: 0.75rem 0 0.5rem 0;
+        font-size: 2rem;
+        font-weight: 600;
+        color: $text;
+    }
+
+    &__subtitle {
+        margin: 0 0 2rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: $muted;
+    }
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: $text;
+        background: #fff;
+        border: 1px solid $border;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+
+        &:hover:not(:disabled) {
+            background: #f8f9fa;
+            box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $accent;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &__error {
+        margin: 1rem 0 0;
+        font-size: 0.875rem;
+        color: $error;
+    }
+}

@@ -14,7 +14,7 @@ const TextInput = React.forwardRef<any, TextProps>((props, ref) => {
   const { name, type, onChange, disabled, label, multiline, value } = props;
 
   return (
-    <div>
+    <div className="flex w-full">
       <label htmlFor={name}>{label}</label>
       {multiline ? (
         <textarea

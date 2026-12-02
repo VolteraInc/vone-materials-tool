@@ -1,20 +1,19 @@
-import firebase from "firebase/app";
-import "firebase/auth";
-import "firebase/firestore";
-// require("firebase/firestore");
+import firebase from "firebase/compat/app";
+import "firebase/compat/auth";
+import "firebase/compat/firestore";
+
 const app = firebase.initializeApp({
-  apiKey: "AIzaSyDsE2lYio8TM75yrWeFIfrNrxcbxH7-4iY",
-  authDomain: "materials-development.firebaseapp.com",
-  projectId: "materials-development",
-  databaseURL: "https://materials-development-default-rtdb.firebaseio.com",
-  storageBucket: "materials-development.appspot.com",
-  messagingSenderId: "866402572522",
-  appId: "1:866402572522:web:9d2228eeced23cd0289f93",
+  apiKey: "AIzaSyAtFgLppZWFtNO9Nk07IHRYfDlL9l37oX0",
+  authDomain: "vone-materials-tool.firebaseapp.com",
+  databaseURL: "https://vone-materials-tool-default-rtdb.firebaseio.com",
+  projectId: "vone-materials-tool",
+  storageBucket: "vone-materials-tool.firebasestorage.app",
+  messagingSenderId: "90594232922",
+  appId: "1:90594232922:web:319a13a6605d2b0895e663"
 });
+
 export const db = firebase.firestore();
 export const auth = app.auth();
 export const authGoogle = new firebase.auth.GoogleAuthProvider();
-// if (window.location.hostname === "localhost" || window.location.hostname.startsWith('192.168.0.')) {  const ip = window.location.hostname;
-//   db.settings({    host: ${ip}:8081,    ssl: false  })
-// db.useEmulator(ip, 8081);  // functions.useEmulator(ip, 5001);  firebase.auth().useEmulator(http://${ip}:9098/);}
+
 export default app;

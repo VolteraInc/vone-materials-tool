@@ -1,111 +1,63 @@
 import { useForm } from "react-hook-form";
-import { useState, useEffect } from "react";
+import { getFunctions, httpsCallable } from "firebase/functions";
+import { useState } from "react";
 import "../Actions/_Inkform.scss";
 import { Material } from "../materials/types";
-interface materialProps {
+
+interface MaterialProps {
   material: Material;
 }
 
-const mainForm: React.FC<materialProps> = (props) => {
-  const { reset, handleSubmit, register } = useForm({});
-  const [material, setMaterial] = useState<Material>(props.material);
+const fields = [
+  "name", "category", "type", "subtype", "icon", "notes", "custom", "preload",
+] as const;
 
-  useEffect(() => {
-    reset(props.material);
-    setMaterial(props.material);
-  }, []);
+const MainForm: React.FC<MaterialProps> = ({ material }) => {
+  const { register, handleSubmit } = useForm<Material>({ defaultValues: material });
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = handleSubmit(() => {});
-
-  const handleOnChange = (
-    material: Material,
-    path: string,
-    value: number | string
-  ) => {
-    let newMat = Object.assign(material, path, value);
-    setMaterial(newMat);
+  const onSubmit = async (formValues: Material) => {
+    setSubmitting(true);
+    setError(null);
+    try {
+      // id is disabled, so it isn't in formValues: merge it back from props
+      const json = { ...material, ...formValues };
+      const fn = httpsCallable<{ json: object }, { url: string }>(
+        getFunctions(),
+        "createPullRequest"
+      );
+      const { data } = await fn({ json });
+      window.open(data.url, "_blank");
+    } catch (e: any) {
+      setError(e?.message ?? "Failed to create pull request");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className="ink-form">
-      <form onSubmit={onSubmit}>
-        <div>
-          <h2>Details</h2>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <h2>Details</h2>
 
-          <label htmlFor="id">Id</label>
-          <input
-            name="id"
-            type="text"
-            ref={register({ required: true })}
-            disabled={true}
-          />
-          <label htmlFor="name"> Name</label>
-          <input
-            name="name"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(material, "name", e.target.value)}
-          />
-          <label htmlFor="category">Category</label>
-          <input
-            name="Category"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) =>
-              handleOnChange(material, "category", e.target.value)
-            }
-          />
-          <label htmlFor="type">Type</label>
-          <input
-            name="type"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(material, "type", e.target.value)}
-          />
-          <label htmlFor="subtype">SubType</label>
-          <input
-            name="subtype"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) =>
-              handleOnChange(material, "subtype", e.target.value)
-            }
-          />
-          <label htmlFor="icon">Icon</label>
-          <input
-            name="icon"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(material, "icon", e.target.value)}
-          />
-          <label htmlFor="notes">Notes</label>
-          <input
-            name="notes"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(material, "notes", e.target.value)}
-          />
-          <label htmlFor="custom">Custom</label>
-          <input
-            name="custom"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) => handleOnChange(material, "custom", e.target.value)}
-          />
-          <label htmlFor="preload">Preload</label>
-          <input
-            name="preload"
-            type="text"
-            ref={register({ required: true })}
-            onChange={(e) =>
-              handleOnChange(material, "preload", e.target.value)
-            }
-          />
-        </div>
+        <label htmlFor="id">Id</label>
+        <input id="id" name="id" type="text" ref={register} disabled />
 
-        <button type="submit">Download</button>
+        {fields.map((f) => (
+          <div key={f}>
+            <label htmlFor={f}>{f[0].toUpperCase() + f.slice(1)}</label>
+            <input id={f} name={f} type="text" ref={register({ required: true })} />
+          </div>
+        ))}
+
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Creating pull request…" : "Create pull request"}
+        </button>
+        {error && <p role="alert">{error}</p>}
       </form>
     </div>
   );
 };
-export default mainForm;
+
+export default MainForm;

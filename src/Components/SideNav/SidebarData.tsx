@@ -1,22 +1,20 @@
-import HomeIcon from "@material-ui/icons/Home";
-import DashboardIcon from "@material-ui/icons/Dashboard";
-import AccountCircleIcon from "@material-ui/icons/AccountCircle";
+import { HouseIcon, GaugeIcon, UserCircleIcon, DatabaseIcon } from "@phosphor-icons/react";
 
 //change to hook to avoir rerendering?
 export const SidebarData = [
   {
-    title: "Account",
-    icon: <AccountCircleIcon />,
-    link: "/account",
-  },
-  {
-    title: "Home",
-    icon: <HomeIcon />,
-    link: "/",
-  },
-  {
-    title: "Dashboard",
-    icon: <DashboardIcon />,
+    title: "DASHBOARD",
+    icon: <GaugeIcon size={20} />,
     link: "/dashboard",
+  },
+  {
+    title: "V-ONE",
+    icon: <DatabaseIcon size={20} />,
+    link: "/vone",
+  },
+  {
+    title: "ACCOUNT",
+    icon: <UserCircleIcon size={20} />,
+    link: "/account",
   },
 ];
