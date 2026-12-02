@@ -47,6 +47,15 @@ export default function ContextMenu({ open, anchor, items, onClose, title,
         });
     }, [open, anchor, items.length, boundarySelector]);
 
+    const openerRef = useRef<HTMLElement | null>(null);
+    useEffect(() => {
+        if (open) {
+            openerRef.current = document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
+        }
+    }, [open]);
+
     useEffect(() => {
         if (!open) return;
 
@@ -56,7 +65,14 @@ export default function ContextMenu({ open, anchor, items, onClose, title,
             if (!menuRef.current?.contains(e.target as Node)) onClose();
         };
         const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") return onClose();
+            if (e.key === "Escape") {
+                e.preventDefault();
+                onClose();
+                if (openerRef.current?.isConnected) {
+                    openerRef.current.focus({ preventScroll: true });
+                }
+                return;
+            }
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
             e.preventDefault();
             const buttons = Array.from(
@@ -67,15 +83,20 @@ export default function ContextMenu({ open, anchor, items, onClose, title,
             buttons[(next + buttons.length) % buttons.length]?.focus();
         };
 
+        const onScroll = (e: Event) => {
+            if (e.target instanceof Node && menuRef.current?.contains(e.target)) return;
+            onClose();
+        };
+
         document.addEventListener("mousedown", onMouseDown);
         document.addEventListener("keydown", onKeyDown);
         window.addEventListener("resize", onClose);
-        window.addEventListener("scroll", onClose, true);
+        window.addEventListener("scroll", onScroll, true);
         return () => {
             document.removeEventListener("mousedown", onMouseDown);
             document.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("resize", onClose);
-            window.removeEventListener("scroll", onClose, true);
+            window.removeEventListener("scroll", onScroll, true);
         };
     }, [open, onClose]);
 

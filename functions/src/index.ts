@@ -66,7 +66,7 @@ export const createPullRequest = onCall({ secrets: [GITHUB_TOKEN] }, async (req)
         let sha: string | undefined;
         try {
             const { data: existing } = await octokit.repos.getContent({
-                owner: OWNER, repo: REPO, path: filePath, ref: BASE_BRANCH,
+                owner: OWNER, repo: REPO, path: filePath, ref: branch,
             });
             if (!Array.isArray(existing) && "sha" in existing) sha = existing.sha;
         } catch (e: any) {
