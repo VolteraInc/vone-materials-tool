@@ -36,14 +36,7 @@ import PageButton from "../Global/PageButton";
 import ContextMenu, { type ContextMenuItem } from "../Global/ContextMenu";
 import ConfirmDialog from "../Global/ConfirmDialog";
 
-const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString(undefined, {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-    });
-
-const isExpired = (iso: string) => new Date(iso) < new Date();
+import { formatCalendarDate, isExpired } from "../../utils/calendarDate"; // adjust path
 
 // Defined outside the component so the reference stays stable between renders.
 const columns: ColumnDef<Ink>[] = [
@@ -95,7 +88,7 @@ const columns: ColumnDef<Ink>[] = [
             const value = getValue<string>();
             return (
                 <span className={isExpired(value) ? "is-expired" : ""}>
-                    {formatDate(value)}
+                    {formatCalendarDate(value)}
                 </span>
             );
         },
@@ -238,7 +231,18 @@ export default function InkDatabase() {
                                     <tr key={row.id} onClick={() => handleOpen(row.original)}>
                                         {row.getVisibleCells().map((cell) => (
                                             <td key={cell.id}>
-                                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                                {cell.column.id === "name" ? (
+                                                    <PageButton
+                                                        title={row.original.name}
+                                                        variant="tertiary"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            handleOpen(row.original);
+                                                        }}
+                                                    />
+                                                ) : (
+                                                    flexRender(cell.column.columnDef.cell, cell.getContext())
+                                                )}
                                             </td>
                                         ))}
                                     </tr>

@@ -56,9 +56,7 @@ function App() {
           <Route exact path="/login" render={() => (
             <Login />
           )}></Route>
-          <Route exact path="/signup" render={() => (
-            <Signup />
-          )}></Route>
+          <Redirect exact from="/signup" to="/login" />
           <Route
             render={() => (
               <Main

@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
                 >
                     <ListIcon size={20} />
                 </button>
-                <img alt="Voltera" src="/brand_image_v2.png" height="20" width="130" />
+                <img alt="Voltera" src="/brand_image.png" height="20" width="130" />
 
                 <div className="profile" ref={menuRef}>
                     <p className="profile__email">{currentUser?.email}</p>

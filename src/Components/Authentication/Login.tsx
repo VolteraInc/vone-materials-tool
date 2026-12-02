@@ -36,7 +36,7 @@ export default function Login() {
   return (
     <main className="login">
       <section className="login__card">
-        <img alt="Voltera" src="/brand_image_v2.png" height="40" width="260" />
+        <img alt="Voltera" src="/brand_image.png" height="40" width="260" />
         <h1 className="login__title">Welcome back</h1>
 
         <button

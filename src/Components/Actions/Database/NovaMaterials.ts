@@ -17,7 +17,7 @@ export function Loadmaterials_Nova() {
     } catch {
       console.error();
     }
-  });
+  }, []);
   return {
     data,
   };
